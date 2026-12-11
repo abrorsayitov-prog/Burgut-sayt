@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burgut Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase kutubxonasi -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at 20% 0%, #1E5DFF, #0A2540 70%); color: #f1f5f9; min-height: 100vh; margin: 0; }
+        .text-gold { background: linear-gradient(180deg, #fde047, #eab308 55%, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .btn-gold { background: linear-gradient(180deg, #fde047, #eab308); color: #0A2540; box-shadow: 0 6px 0 #854d0e, 0 12px 24px rgba(0,0,0,0.35); transition: transform .15s, box-shadow .15s; }
+        .btn-gold:hover { transform: translateY(2px); box-shadow: 0 4px 0 #854d0e, 0 8px 16px rgba(0,0,0,0.35); }
+        .card-3d { background: linear-gradient(160deg, #1e3a8a, #0f172a); border: 1px solid rgba(234,179,8,0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.15); transition: transform .3s; }
+        .card-3d:hover { transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-6px); }
+        @keyframes floaty { 50% { transform: translateY(-14px) rotate(-2deg); } }
+        .floaty { animation: floaty 5s ease-in-out infinite; filter: drop-shadow(0 30px 30px rgba(0,0,0,0.5)); }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem !important; line-height: 1.2 !important; }
+            .text-5xl { font-size: 2.5rem !important; }
+            .text-6xl { font-size: 3rem !important; }
+            header { flex-direction: column; gap: 1rem; text-align: center; }
+            header nav { display: none; } 
+            .grid { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 relative z-20">
+        <div class="flex items-center gap-3">
+            <img src="logo.png" alt="Burgut Logo" class="h-16 w-auto floaty" style="filter: drop-shadow(0 0 15px rgba(234,179,8,0.5));" />
+            <h1 class="text-gold text-2xl font-black tracking-wide">Burgut</h1>
+        </div>
+        <nav class="hidden gap-8 text-sm text-slate-300 md:flex font-semibold">
+            <a href="#dokonlar" class="hover:text-yellow-400 transition-colors">Do'konlar</a>
+            <a href="#yaratish" class="hover:text-yellow-400 transition-colors">Do'kon ochish</a>
+            <a href="#qanday" class="hover:text-yellow-400 transition-colors">Qanday ishlaydi</a>
+        </nav>
+        <a href="#yaratish" class="btn-gold rounded-xl px-5 py-2.5 text-sm font-bold">Do'kon yaratish</a>
+    </header>
+
+    <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 relative z-20">
+        <div>
+            <p class="mb-4 inline-block rounded-full border border-blue-400/30 px-4 py-1 text-xs tracking-widest text-blue-200">O'ZBEKISTON MARKETPLEYSI</p>
+            <h1 class="text-5xl font-black leading-tight md:text-6xl text-white">
+                O'z do'koningizni <span class="text-gold">bir daqiqada</span> oching
+            </h1>
+            <p class="mt-6 text-lg text-slate-300">Burgut — har bir kirgan odam o'z do'konini yaratib, mahsulotlarini butun mamlakatga sotadigan joy.</p>
+            <div class="mt-8 flex gap-4">
+                <a href="#yaratish" class="btn-gold rounded-2xl px-7 py-4 font-bold">Bepul boshlash</a>
+                <a href="#dokonlar" class="rounded-2xl border border-white/30 px-7 py-4 font-semibold text-white hover:bg-white/5 transition">Do'konlarni ko'rish</a>
+            </div>
+            <div class="mt-10 flex gap-10">
+                <div><div class="text-gold text-2xl font-black">12 000+</div><div class="text-sm text-slate-400">do'kon</div></div>
+                <div><div class="text-gold text-2xl font-black">480 000+</div><div class="text-sm text-slate-400">mahsulot</div></div>
+                <div><div class="text-gold text-2xl font-black">1.2 mln</div><div class="text-sm text-slate-400">xaridor</div></div>
+            </div>
+        </div>
+        <div class="floaty mx-auto flex w-full max-w-lg items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-12 shadow-2xl backdrop-blur-sm">
+           <img src="logo.png" alt="Burgut Logo" class="w-full max-w-md drop-shadow-[0_0_30px_rgba(234,179,8,0.4)]" />
+        </div>
+    </section>
+
+    <section id="qanday" class="mx-auto max-w-6xl px-6 py-12 relative z-20">
+        <h2 class="mb-8 text-center text-3xl font-black text-white">Qanday <span class="text-gold">ishlaydi</span></h2>
+        <div class="grid gap-6 md:grid-cols-3">
+            <div class="card-3d rounded-3xl p-7">
+                <div class="text-5xl emoji-3d drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)]"> <img src="logo.png" alt="Burgut Logo" class="w-full max-w-md drop-shadow-[0_0_30px_rgba(234,179,8,0.4)]" />
+</div>
+                <div class="text-gold mt-4 text-sm font-bold">1-qadam</div>
+                <h3 class="mt-1 text-xl font-bold text-white">Ro'yxatdan o'ting</h3>
+                <p class="mt-2 text-slate-400">Telefon raqamingiz bilan kiring.</p>
+            </div>
+            <div class="card-3d rounded-3xl p-7">
+                <div class="text-5xl emoji-3d drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)]"> <img src="magazin.png" alt="magazin Logo" class="w-full max-w-md drop-shadow-[0_0_30px_rgba(234,179,8,0.4)]" />
+</div>
+                <div class="text-gold mt-4 text-sm font-bold">2-qadam</div>
+                <h3 class="mt-1 text-xl font-bold text-white">Do'kon yarating</h3>
+                <p class="mt-2 text-slate-400">Nom, logotip va turkumni tanlang.</p>
+            </div>
+            <div class="card-3d rounded-3xl p-7">
+                <div class="text-5xl emoji-3d drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)]"> <img src="pul.png" alt="pul Logo" class="w-full max-w-md drop-shadow-[0_0_30px_rgba(234,179,8,0.4)]" />
+</div>
+                <div class="text-gold mt-4 text-sm font-bold">3-qadam</div>
+                <h3 class="mt-1 text-xl font-bold text-white">Soting</h3>
+                <p class="mt-2 text-slate-400">Mahsulot qo'shing va buyurtma qabul qiling.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="yaratish" class="mx-auto max-w-6xl px-6 py-12 relative z-20">
+        <div class="card-3d grid gap-8 rounded-[2rem] p-8 md:grid-cols-2 md:p-12">
+            <div>
+                <h2 class="text-3xl font-black text-white">Ro'yxatdan <span class="text-gold">o'tish</span></h2>
+                <form id="registerForm" class="mt-6 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input id="first_name" placeholder="Ism" required class="w-full rounded-xl border border-white/20 bg-transparent px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white placeholder:text-slate-400" />
+                        <input id="last_name" placeholder="Familiya" required class="w-full rounded-xl border border-white/20 bg-transparent px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white placeholder:text-slate-400" />
+                    </div>
+                    <input id="phone" placeholder="Telefon raqami" required class="w-full rounded-xl border border-white/20 bg-transparent px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white placeholder:text-slate-400" />
+                    <input id="passport" placeholder="Pasport ma'lumotlari (JSHSHIR)" required class="w-full rounded-xl border border-white/20 bg-transparent px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white placeholder:text-slate-400" />
+                    <input id="address" placeholder="Yashash manzili" required class="w-full rounded-xl border border-white/20 bg-transparent px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white placeholder:text-slate-400" />
+                    <input id="store_name" placeholder="Do'kon nomi" required class="w-full rounded-xl border border-white/20 bg-transparent px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white placeholder:text-slate-400" />
+                    
+                    <button type="submit" id="submitBtn" class="btn-gold w-full rounded-xl py-3.5 font-bold">Ro'yxatdan o'tish</button>
+                </form>
+                <p id="message" class="mt-4 font-bold hidden"></p>
+            </div>
+            <div class="rounded-3xl border border-white/20 p-6 bg-black/20 flex flex-col justify-center items-center text-center">
+                <div class="text-6xl mb-4 floaty"> <img src="logo.png" alt="Burgut Logo" class="w-full max-w-md drop-shadow-[0_0_30px_rgba(234,179,8,0.4)]" />
+</div>
+                <h3 class="text-xl font-bold text-white mb-2">Burgut Oilasiga Qo'shiling!</h3>
+                <p class="text-slate-400 text-sm">Ma'lumotlaringiz xavfsiz saqlanadi va siz o'z biznesingizni bir zumda boshlaysiz.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dokonlar" class="mx-auto max-w-6xl px-6 py-12 pb-24 relative z-20">
+        <h2 class="mb-8 text-3xl font-black text-white">Mashhur <span class="text-gold">do'konlar</span></h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="card-3d rounded-3xl p-6 cursor-pointer flex flex-col items-center text-center">
+                <img src="kiyim kechak.png" alt="Kiyim-kechak" class="h-24 w-auto object-contain mb-4 floaty drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]" />
+                <h3 class="mt-2 text-lg font-bold text-white">Samarqand Ipak</h3>
+                <p class="text-sm text-slate-400">Kiyim-kechak</p>
+                <p class="text-gold mt-3 text-sm font-bold">124 ta mahsulot</p>
+            </div>
+            <div class="card-3d rounded-3xl p-6 cursor-pointer flex flex-col items-center text-center">
+                <img src="texnika.png" alt="Elektronika" class="h-24 w-auto object-contain mb-4 floaty drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]" />
+                <h3 class="mt-2 text-lg font-bold text-white">Toshkent Tech</h3>
+                <p class="text-sm text-slate-400">Elektronika</p>
+                <p class="text-gold mt-3 text-sm font-bold">312 ta mahsulot</p>
+            </div>
+            <div class="card-3d rounded-3xl p-6 cursor-pointer flex flex-col items-center text-center">
+                <img src="oziq ovqat.png" alt="Oziq-ovqat" class="h-24 w-auto object-contain mb-4 floaty drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]" />
+                <h3 class="mt-2 text-lg font-bold text-white">Buxoro Ziravor</h3>
+                <p class="text-sm text-slate-400">Oziq-ovqat</p>
+                <p class="text-gold mt-3 text-sm font-bold">86 ta mahsulot</p>
+            </div>
+            <div class="card-3d rounded-3xl p-6 cursor-pointer flex flex-col items-center text-center">
+                <img src="hunarmand.png" alt="Hunarmandchilik" class="h-24 w-auto object-contain mb-4 floaty drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)]" />
+                <h3 class="mt-2 text-lg font-bold text-white">Farg'ona Kulol</h3>
+                <p class="text-sm text-slate-400">Hunarmandchilik</p>
+                <p class="text-gold mt-3 text-sm font-bold">47 ta mahsulot</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Supabase ulanishi
+        const supabaseUrl = 'https://jkwvtekclaadhiozypk.supabase.co/rest/v1/
+        const supabaseKey = 'sb_publishable_ATgRc3gI0SlztiTEZjLCug_KbSCK2AN'; //https://jkwwvtekclaadhiozypk.supabase.co/rest/v1/
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const msg = document.getElementById('message');
+            
+            btn.innerText = "Yuklanmoqda...";
+            btn.disabled = true;
+            msg.classList.add('hidden');
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('profiles')
+                    .insert([
+                        {
+                            first_name: document.getElementById('first_name').value,
+                            last_name: document.getElementById('last_name').value,
+                            phone: document.getElementById('phone').value,
+                            passport: document.getElementById('passport').value,
+                            address: document.getElementById('address').value,
+                            store_name: document.getElementById('store_name').value
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                msg.innerText = "🎉 Muvaffaqiyatli ro'yxatdan o'tdingiz!";
+                msg.className = "mt-4 font-bold text-green-400";
+                msg.classList.remove('hidden');
+                document.getElementById('registerForm').reset();
+            } catch (error) {
+                console.error(error);
+                // Xatoni ekranga chiqaramiz
+                alert("Xatolik: " + error.message);
+                msg.innerText = "Xatolik: " + error.message;
+                msg.className = "mt-4 font-bold text-red-500";
+                msg.classList.remove('hidden');
+            } finally {
+                btn.innerText = "Ro'yxatdan o'tish";
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
