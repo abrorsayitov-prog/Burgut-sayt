@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxsiy Kabinet - Burgut</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background: #0A2540; color: #f1f5f9; min-height: 100vh; margin: 0; }
+        .text-gold { background: linear-gradient(180deg, #fde047, #eab308 55%, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .btn-gold { background: linear-gradient(180deg, #fde047, #eab308); color: #0A2540; box-shadow: 0 4px 0 #854d0e; transition: transform .15s; }
+        .btn-gold:active { transform: translateY(2px); box-shadow: 0 2px 0 #854d0e; }
+        .card-3d { background: #112D4E; border: 1px solid rgba(234,179,8,0.2); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-[#0A2540] border-b border-white/10 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+        <a href="index.html" class="flex items-center gap-2">
+            <img src="logo.png" alt="Burgut" class="h-10" />
+            <span class="text-gold text-xl font-black">Burgut</span>
+        </a>
+        <div class="flex items-center gap-4">
+            <div class="text-right hidden sm:block">
+                <div class="text-sm font-bold">Abror Sayitov</div>
+                <div class="text-xs text-gold">ID: #BRG-10423</div>
+            </div>
+            <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-[#0A2540] font-bold">A</div>
+            <a href="index.html" class="text-slate-400 hover:text-white text-sm">Chiqish</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Chap tomon: Do'kon sozlamalari -->
+        <div class="md:col-span-1 space-y-6">
+            <div class="card-3d p-6 rounded-2xl">
+                <h3 class="text-xl font-bold text-gold mb-4">Mening Do'konim</h3>
+                <div class="w-24 h-24 bg-white/10 rounded-2xl mb-4 flex items-center justify-center text-4xl">🏪</div>
+                <input type="text" value="Abror Market" class="w-full bg-transparent text-2xl font-black border-b border-transparent focus:border-yellow-400 outline-none mb-2" />
+                <p class="text-sm text-slate-400 mb-4">Turkum: Elektronika</p>
+                <button class="w-full bg-white/10 py-2 rounded-lg text-sm hover:bg-white/20 transition">Logotipni o'zgartirish</button>
+            </div>
+        </div>
+
+        <!-- O'ng tomon: Mahsulot qo'shish -->
+        <div class="md:col-span-2">
+            <div class="card-3d p-6 md:p-8 rounded-3xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-black">Yangi mahsulot qo'shish</h2>
+                </div>
+
+                <form class="space-y-6">
+                    <!-- Rasm va video yuklash -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="border-2 border-dashed border-white/20 rounded-2xl p-6 text-center hover:border-yellow-400 transition cursor-pointer">
+                            <div class="text-4xl mb-2">📸</div>
+                            <p class="text-sm font-bold">Rasmlarni yuklang</p>
+                            <p class="text-xs text-slate-400">3 tadan 10 tagacha</p>
+                        </div>
+                        <div class="border-2 border-dashed border-white/20 rounded-2xl p-6 text-center hover:border-yellow-400 transition cursor-pointer">
+                            <div class="text-4xl mb-2">🎥</div>
+                            <p class="text-sm font-bold">Video joylang</p>
+                            <p class="text-xs text-slate-400">Mahsulot taqdimoti</p>
+                        </div>
+                    </div>
+
+                    <!-- Ma'lumotlar -->
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1">Mahsulot nomi</label>
+                        <input type="text" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white" />
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm text-slate-300 mb-1">Narxi (so'm)</label>
+                            <input type="number" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-300 mb-1">To'lov turi</label>
+                            <select class="w-full bg-[#0A2540] border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white">
+                                <option>Naqd / To'liq to'lov</option>
+                                <option>Bo'lib to'lash (3 oy)</option>
+                                <option>Kreditga olish</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm text-slate-300 mb-1">To'liq ma'lumot (Tavsif)</label>
+                        <textarea rows="4" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-gold w-full py-4 rounded-xl font-bold text-lg">Mahsulotni saqlash</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish / Ro'yxatdan o'tish - Burgut</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at 20% 0%, #1E5DFF, #0A2540 70%); color: #f1f5f9; min-height: 100vh; margin: 0; }
+        .text-gold { background: linear-gradient(180deg, #fde047, #eab308 55%, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .btn-gold { background: linear-gradient(180deg, #fde047, #eab308); color: #0A2540; box-shadow: 0 6px 0 #854d0e, 0 12px 24px rgba(0,0,0,0.35); transition: transform .15s, box-shadow .15s; }
+        .btn-gold:hover { transform: translateY(2px); box-shadow: 0 4px 0 #854d0e, 0 8px 16px rgba(0,0,0,0.35); }
+        .card-3d { background: linear-gradient(160deg, #1e3a8a, #0f172a); border: 1px solid rgba(234,179,8,0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="card-3d w-full max-w-md rounded-3xl p-8 relative">
+        <a href="index.html" class="absolute top-4 right-4 text-slate-400 hover:text-white">✕</a>
+        
+        <div class="text-center mb-8">
+            <img src="logo.png" alt="Burgut" class="h-16 mx-auto mb-2" />
+            <h2 class="text-3xl font-black">Burgut <span class="text-gold">Oilasi</span></h2>
+            <p class="text-slate-400 text-sm mt-2">Hisobingizga kiring yoki yangi yarating</p>
+        </div>
+
+        <form class="space-y-4">
+            <div>
+                <label class="block text-sm font-bold mb-1 text-slate-300">Email pochta</label>
+                <input type="email" placeholder="misol@mail.ru" class="w-full rounded-xl border border-white/20 bg-black/20 px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white" required />
+            </div>
+            
+            <div>
+                <label class="block text-sm font-bold mb-1 text-slate-300">Yagona ID (Avtomatik beriladi)</label>
+                <input type="text" value="#BRG-10423" disabled class="w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-slate-400" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold mb-1 text-slate-300">Parol o'ylab toping</label>
+                <input type="password" placeholder="••••••••" class="w-full rounded-xl border border-white/20 bg-black/20 px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white" required />
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold mb-1 text-slate-300">Parolni takrorlang</label>
+                <input type="password" placeholder="••••••••" class="w-full rounded-xl border border-white/20 bg-black/20 px-4 py-3 outline-none focus:border-yellow-400 transition-colors text-white" required />
+            </div>
+
+            <button type="button" onclick="window.location.href='dashboard.html'" class="btn-gold w-full rounded-xl py-3.5 font-bold mt-2">Ro'yxatdan o'tish / Kirish</button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="#" class="text-sm text-slate-400 hover:text-yellow-400 transition-colors">Parolingizni unutdingizmi?</a>
+            <p class="text-xs text-slate-500 mt-2">(Parolni tiklash uchun emailingizga xabar yuboriladi)</p>
+        </div>
+    </div>
+</body>
+</html>
