@@ -12,6 +12,15 @@
         .btn-gold { background: linear-gradient(180deg, #fde047, #eab308); color: #0A2540; box-shadow: 0 4px 0 #854d0e; transition: transform .15s; }
         .btn-gold:active { transform: translateY(2px); box-shadow: 0 2px 0 #854d0e; }
         .card-3d { background: #112D4E; border: 1px solid rgba(234,179,8,0.2); }
+        
+        /* Galereya rasmlari uchun */
+        .gallery-img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
     </style>
 </head>
 <body>
@@ -37,10 +46,21 @@
         <div class="md:col-span-1 space-y-6">
             <div class="card-3d p-6 rounded-2xl">
                 <h3 class="text-xl font-bold text-gold mb-4">Mening Do'konim</h3>
-                <div class="w-24 h-24 bg-white/10 rounded-2xl mb-4 flex items-center justify-center text-4xl">🏪</div>
-                <input type="text" value="Abror Market" class="w-full bg-transparent text-2xl font-black border-b border-transparent focus:border-yellow-400 outline-none mb-2" />
+                
+                <!-- Logotip (Rasmni yuklash) -->
+                <div class="flex flex-col items-center mb-4">
+                    <div class="w-24 h-24 bg-white/10 rounded-2xl mb-4 flex items-center justify-center text-4xl overflow-hidden" id="logoPreview">
+                        🏪
+                    </div>
+                    <!-- Yashirin input fayl tanlash uchun -->
+                    <input type="file" id="logoInput" accept="image/*" class="hidden" onchange="previewLogo(event)" />
+                    <button onclick="document.getElementById('logoInput').click()" class="w-full bg-white/10 py-2 rounded-lg text-sm hover:bg-white/20 transition">
+                        Logotipni yuklash
+                    </button>
+                </div>
+
+                <input type="text" value="Abror Market" class="w-full bg-transparent text-2xl font-black border-b border-transparent focus:border-yellow-400 outline-none mb-2 text-white" />
                 <p class="text-sm text-slate-400 mb-4">Turkum: Elektronika</p>
-                <button class="w-full bg-white/10 py-2 rounded-lg text-sm hover:bg-white/20 transition">Logotipni o'zgartirish</button>
             </div>
         </div>
 
@@ -51,31 +71,43 @@
                     <h2 class="text-2xl font-black">Yangi mahsulot qo'shish</h2>
                 </div>
 
-                <form class="space-y-6">
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Mahsulot saqlandi!');">
+                    
                     <!-- Rasm va video yuklash -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="border-2 border-dashed border-white/20 rounded-2xl p-6 text-center hover:border-yellow-400 transition cursor-pointer">
-                            <div class="text-4xl mb-2">📸</div>
-                            <p class="text-sm font-bold">Rasmlarni yuklang</p>
-                            <p class="text-xs text-slate-400">3 tadan 10 tagacha</p>
+                        <!-- Rasmlarni yuklash -->
+                        <div>
+                            <input type="file" id="galleryInput" accept="image/*" multiple class="hidden" onchange="previewGallery(event)" />
+                            <div onclick="document.getElementById('galleryInput').click()" class="border-2 border-dashed border-white/20 rounded-2xl p-6 text-center hover:border-yellow-400 transition cursor-pointer h-full flex flex-col justify-center items-center">
+                                <div class="text-4xl mb-2">📸</div>
+                                <p class="text-sm font-bold">Rasmlarni yuklang</p>
+                                <p class="text-xs text-slate-400">3 tadan 10 tagacha</p>
+                            </div>
                         </div>
-                        <div class="border-2 border-dashed border-white/20 rounded-2xl p-6 text-center hover:border-yellow-400 transition cursor-pointer">
+                        
+                        <!-- Video yuklash -->
+                        <div class="border-2 border-dashed border-white/20 rounded-2xl p-6 text-center hover:border-yellow-400 transition cursor-pointer flex flex-col justify-center items-center">
                             <div class="text-4xl mb-2">🎥</div>
                             <p class="text-sm font-bold">Video joylang</p>
-                            <p class="text-xs text-slate-400">Mahsulot taqdimoti</p>
+                            <p class="text-xs text-slate-400">MP4 yoki Havola (URL)</p>
                         </div>
+                    </div>
+
+                    <!-- Yuklangan rasmlar chiqadigan joy -->
+                    <div id="galleryPreview" class="grid grid-cols-4 gap-2 hidden">
+                        <!-- JavaScript orqali rasmlar shu yerga qo'shiladi -->
                     </div>
 
                     <!-- Ma'lumotlar -->
                     <div>
                         <label class="block text-sm text-slate-300 mb-1">Mahsulot nomi</label>
-                        <input type="text" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white" />
+                        <input type="text" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white" required />
                     </div>
                     
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm text-slate-300 mb-1">Narxi (so'm)</label>
-                            <input type="number" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white" />
+                            <input type="number" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white" required />
                         </div>
                         <div>
                             <label class="block text-sm text-slate-300 mb-1">To'lov turi</label>
@@ -89,7 +121,7 @@
 
                     <div>
                         <label class="block text-sm text-slate-300 mb-1">To'liq ma'lumot (Tavsif)</label>
-                        <textarea rows="4" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white"></textarea>
+                        <textarea rows="4" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 focus:border-yellow-400 outline-none text-white" required></textarea>
                     </div>
 
                     <button type="submit" class="btn-gold w-full py-4 rounded-xl font-bold text-lg">Mahsulotni saqlash</button>
@@ -97,5 +129,41 @@
             </div>
         </div>
     </main>
+
+    <!-- JavaScript funksiyalari -->
+    <script>
+        // 1. Logotipni o'zgartirish funksiyasi
+        function previewLogo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('logoPreview');
+                    preview.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-2xl" />`;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 2. Galereyaga rasmlarni yuklash funksiyasi
+        function previewGallery(event) {
+            const files = event.target.files;
+            const previewContainer = document.getElementById('galleryPreview');
+            previewContainer.innerHTML = ''; // Eskisini tozalash
+            previewContainer.classList.remove('hidden');
+
+            // Har bir rasm uchun
+            Array.from(files).slice(0, 10).forEach(file => { // Maksimum 10 ta
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'gallery-img';
+                    previewContainer.appendChild(img);
+                }
+                reader.readAsDataURL(file);
+            });
+        }
+    </script>
 </body>
 </html>
