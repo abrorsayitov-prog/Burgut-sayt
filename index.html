@@ -3,81 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Burgut Marketplace</title>
+    <title>Burgut Marketplace — Premium 3D</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap');
-        body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at 20% 0%, #1E5DFF, #0A2540 70%); color: #f1f5f9; min-height: 100vh; margin: 0; }
-        .text-gold { background: linear-gradient(180deg, #fde047, #eab308 55%, #b45309); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .btn-gold { background: linear-gradient(180deg, #fde047, #eab308); color: #0A2540; box-shadow: 0 6px 0 #854d0e, 0 12px 24px rgba(0,0,0,0.35); transition: transform .15s, box-shadow .15s; }
-        .btn-gold:hover { transform: translateY(2px); box-shadow: 0 4px 0 #854d0e, 0 8px 16px rgba(0,0,0,0.35); }
-        .card-3d { background: linear-gradient(160deg, #1e3a8a, #0f172a); border: 1px solid rgba(234,179,8,0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.15); transition: transform .3s; }
-        .card-3d:hover { transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-6px); }
-        @keyframes floaty { 50% { transform: translateY(-14px) rotate(-2deg); } }
-        .floaty { animation: floaty 5s ease-in-out infinite; filter: drop-shadow(0 30px 30px rgba(0,0,0,0.5)); }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #060b19;
+            color: #f1f5f9; 
+            min-height: 100vh; 
+            margin: 0; 
+            overflow-x: hidden;
+        }
+
+        /* Orqa fondagi 3D yorug'lik effektlari */
+        .bg-glow-1 {
+            position: fixed; top: -10%; left: -10%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(30,93,255,0.25) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none; z-index: 0;
+            animation: pulseGlow 8s infinite alternate;
+        }
+        .bg-glow-2 {
+            position: fixed; bottom: -10%; right: -10%; width: 40vw; height: 40vw;
+            background: radial-gradient(circle, rgba(234,179,8,0.15) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none; z-index: 0;
+            animation: pulseGlow 10s infinite alternate-reverse;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .text-gold { 
+            background: linear-gradient(180deg, #fef08a 0%, #eab308 50%, #b45309 100%); 
+            -webkit-background-clip: text; background-clip: text; color: transparent; 
+            filter: drop-shadow(0 4px 10px rgba(234,179,8,0.3));
+        }
+
+        .btn-gold { 
+            background: linear-gradient(180deg, #fde047, #ca8a04); 
+            color: #0A2540; 
+            box-shadow: 0 8px 0 #713f12, 0 15px 30px rgba(0,0,0,0.6); 
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            transform: translateY(0) scale(1);
+        }
+        .btn-gold:hover { 
+            transform: translateY(-2px) scale(1.02); 
+            box-shadow: 0 10px 0 #713f12, 0 20px 40px rgba(234,179,8,0.4); 
+        }
+        .btn-gold:active { 
+            transform: translateY(4px) scale(0.98); 
+            box-shadow: 0 4px 0 #713f12, 0 5px 10px rgba(0,0,0,0.6); 
+        }
+
+        /* 3D Kartochkalar (Siz yuborgan rasm uslubida) */
+        .card-3d { 
+            background: linear-gradient(145deg, rgba(30,58,138,0.6), rgba(15,23,42,0.9));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,255,255,0.25);
+            border-left: 1px solid rgba(255,255,255,0.25);
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.7),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px);
+        }
+        .card-3d:hover { 
+            transform: perspective(1000px) rotateX(6deg) rotateY(-6deg) translateZ(30px) translateY(-10px); 
+            border-color: rgba(234,179,8,0.6);
+            box-shadow: 
+                0 40px 70px rgba(0,0,0,0.8),
+                0 0 30px rgba(234,179,8,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        /* Havoda suzish animatsiyasi */
+        @keyframes floaty { 
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); } 
+        }
+        .floaty { animation: floaty 6s ease-in-out infinite; }
+        .floaty-delayed { animation: floaty 7s ease-in-out infinite 1s; }
+
+        /* Hero qismidagi logotip 3D effekti */
+        .logo-3d-container {
+            perspective: 1000px;
+        }
+        .logo-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            filter: drop-shadow(0 25px 30px rgba(0,0,0,0.7)) drop-shadow(0 0 40px rgba(30,93,255,0.5));
+        }
+        .logo-3d:hover {
+            transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+        }
+
+        /* Yengil "shisha" yozuv effekti */
+        .glass-text {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 9999px;
+        }
     </style>
 </head>
-<body>
-    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 relative z-20">
+<body class="relative selection:bg-yellow-500 selection:text-black">
+    <!-- Orqa fon yorug'liklari -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Header -->
+    <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 relative z-20">
         <div class="flex items-center gap-3">
-            <img src="logo.png" alt="Burgut Logo" class="h-16 w-auto floaty" />
-            <h1 class="text-gold text-2xl font-black tracking-wide">Burgut</h1>
+            <img src="logo.png" alt="Burgut Logo" class="h-14 w-auto floaty" style="filter: drop-shadow(0 0 15px rgba(234,179,8,0.5));" />
+            <h1 class="text-gold text-3xl font-black tracking-wide">Burgut</h1>
         </div>
         <nav class="hidden gap-8 text-sm text-slate-300 md:flex font-semibold">
             <a href="#dokonlar" class="hover:text-yellow-400 transition-colors">Do'konlar</a>
+            <a href="#qanday" class="hover:text-yellow-400 transition-colors">Qanday ishlaydi</a>
         </nav>
-        <a href="login.html" class="btn-gold rounded-xl px-5 py-2.5 text-sm font-bold flex items-center gap-2">
+        <a href="login.html" class="btn-gold rounded-2xl px-6 py-3 text-sm font-black flex items-center gap-2">
             Kirish / Do'kon
         </a>
     </header>
 
+    <!-- Hero Section -->
     <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 relative z-20">
         <div>
-            <h1 class="text-5xl font-black leading-tight md:text-6xl text-white">
-                O'z do'koningizni <span class="text-gold">bir daqiqada</span> oching
+            <p class="mb-6 inline-block glass-text px-4 py-1.5 text-xs tracking-widest text-blue-200 font-semibold">O'ZBEKISTON PREMIUM MARKETPLEYSI</p>
+            <h1 class="text-5xl md:text-7xl font-black leading-[1.1] text-white mb-6">
+                O'z do'koningizni <br/>
+                <span class="text-gold">bir daqiqada</span> oching
             </h1>
-            <div class="mt-8 flex gap-4">
-                <a href="login.html" class="btn-gold rounded-2xl px-7 py-4 font-bold">Bepul boshlash</a>
+            <p class="text-lg text-slate-300 mb-8 max-w-lg leading-relaxed">
+                Burgut — har bir kirgan odam o'z do'konini yaratib, mahsulotlarini butun mamlakatga sotadigan zamonaviy platforma.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="login.html" class="btn-gold rounded-2xl px-8 py-4 font-black text-lg">Bepul boshlash</a>
+                <a href="#dokonlar" class="px-8 py-4 rounded-2xl font-bold text-white border border-white/20 hover:bg-white/10 transition-all backdrop-blur-sm">Do'konlarni ko'rish</a>
             </div>
         </div>
-        <div class="floaty mx-auto flex w-full max-w-lg items-center justify-center rounded-3xl border border-white/10 bg-white/5 p-12">
-           <img src="logo.png" alt="Burgut Logo" class="w-full max-w-md" />
+        
+        <!-- 3D Logotip / Rasm -->
+        <div class="logo-3d-container floaty flex justify-center">
+            <div class="relative group">
+                <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-yellow-500 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="card-3d rounded-[2.5rem] p-8 md:p-12 relative bg-black/40 border-white/10">
+                    <img src="logo.png" alt="Burgut 3D" class="logo-3d w-full max-w-sm object-contain mx-auto" />
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="dokonlar" class="mx-auto max-w-6xl px-6 py-12 pb-24 relative z-20">
-        <h2 class="mb-8 text-3xl font-black text-white">Mashhur <span class="text-gold">do'konlar</span></h2>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" id="storesGrid">
-            <!-- Standart do'konlar -->
-            <a href="dokon.html" class="card-3d rounded-3xl p-6 cursor-pointer flex flex-col items-center text-center hover:no-underline">
-                <img src="kiyim kechak.png" alt="Kiyim-kechak" class="h-24 w-auto object-contain mb-4 floaty" />
-                <h3 class="mt-2 text-lg font-bold text-white">Samarqand Ipak</h3>
+    <!-- Qanday ishlaydi -->
+    <section id="qanday" class="mx-auto max-w-6xl px-6 py-20 relative z-20">
+        <h2 class="mb-12 text-center text-3xl md:text-4xl font-black text-white">Qanday <span class="text-gold">ishlaydi</span></h2>
+        <div class="grid gap-8 md:grid-cols-3">
+            <div class="card-3d rounded-[2rem] p-8">
+                <div class="text-6xl mb-6 floaty drop-shadow-[0_15px_15px_rgba(0,0,0,0.5)]">🦅</div>
+                <div class="text-gold text-sm font-bold tracking-wider uppercase">1-qadam</div>
+                <h3 class="mt-2 text-2xl font-bold text-white">Ro'yxatdan o'ting</h3>
+                <p class="mt-3 text-slate-400 leading-relaxed">Telefon raqamingiz bilan 1 daqiqada ro'yxatdan o'ting.</p>
+            </div>
+            <div class="card-3d rounded-[2rem] p-8 floaty-delayed">
+                <img src="magazin.png" alt="magazin" class="h-20 w-auto object-contain mb-6 drop-shadow-[0_15px_15px_rgba(0,0,0,0.5)]" />
+                <div class="text-gold text-sm font-bold tracking-wider uppercase">2-qadam</div>
+                <h3 class="mt-2 text-2xl font-bold text-white">Do'kon yarating</h3>
+                <p class="mt-3 text-slate-400 leading-relaxed">Nom, logotip va turkumni tanlab, o'z brendingizni yarating.</p>
+            </div>
+            <div class="card-3d rounded-[2rem] p-8">
+                <div class="text-6xl mb-6 floaty drop-shadow-[0_15px_15px_rgba(0,0,0,0.5)]">💰</div>
+                <div class="text-gold text-sm font-bold tracking-wider uppercase">3-qadam</div>
+                <h3 class="mt-2 text-2xl font-bold text-white">Soting</h3>
+                <p class="mt-3 text-slate-400 leading-relaxed">Mahsulot qo'shing, rasm va videolarni joylang va buyurtmalarni qabul qiling.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Do'konlar -->
+    <section id="dokonlar" class="mx-auto max-w-6xl px-6 py-16 pb-32 relative z-20">
+        <h2 class="mb-12 text-3xl md:text-4xl font-black text-white">Mashhur <span class="text-gold">do'konlar</span></h2>
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4" id="storesGrid">
+            <!-- 1-do'kon -->
+            <a href="dokon.html" class="card-3d rounded-[2rem] p-6 cursor-pointer flex flex-col items-center text-center hover:no-underline group">
+                <img src="kiyim kechak.png" alt="Kiyim-kechak" class="h-32 w-auto object-contain mb-6 floaty drop-shadow-[0_20px_20px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110" />
+                <h3 class="mt-2 text-xl font-bold text-white">Samarqand Ipak</h3>
                 <p class="text-sm text-slate-400">Kiyim-kechak</p>
-                <p class="text-gold mt-3 text-sm font-bold">124 ta mahsulot</p>
+                <p class="text-gold mt-4 text-sm font-black tracking-wide">124 ta mahsulot</p>
             </a>
-            <div class="card-3d rounded-3xl p-6 cursor-pointer flex flex-col items-center text-center">
-                <img src="texnika.png" alt="Elektronika" class="h-24 w-auto object-contain mb-4 floaty" />
-                <h3 class="mt-2 text-lg font-bold text-white">Toshkent Tech</h3>
+            <!-- 2-do'kon -->
+            <div class="card-3d rounded-[2rem] p-6 cursor-pointer flex flex-col items-center text-center group">
+                <img src="texnika.png" alt="Elektronika" class="h-32 w-auto object-contain mb-6 floaty-delayed drop-shadow-[0_20px_20px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110" />
+                <h3 class="mt-2 text-xl font-bold text-white">Toshkent Tech</h3>
                 <p class="text-sm text-slate-400">Elektronika</p>
-                <p class="text-gold mt-3 text-sm font-bold">312 ta mahsulot</p>
+                <p class="text-gold mt-4 text-sm font-black tracking-wide">312 ta mahsulot</p>
+            </div>
+            <!-- 3-do'kon -->
+            <div class="card-3d rounded-[2rem] p-6 cursor-pointer flex flex-col items-center text-center group">
+                <img src="oziq ovqat.png" alt="Oziq-ovqat" class="h-32 w-auto object-contain mb-6 floaty drop-shadow-[0_20px_20px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110" />
+                <h3 class="mt-2 text-xl font-bold text-white">Buxoro Ziravor</h3>
+                <p class="text-sm text-slate-400">Oziq-ovqat</p>
+                <p class="text-gold mt-4 text-sm font-black tracking-wide">86 ta mahsulot</p>
+            </div>
+            <!-- 4-do'kon -->
+            <div class="card-3d rounded-[2rem] p-6 cursor-pointer flex flex-col items-center text-center group">
+                <img src="hunarmand.png" alt="Hunarmandchilik" class="h-32 w-auto object-contain mb-6 floaty-delayed drop-shadow-[0_20px_20px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110" />
+                <h3 class="mt-2 text-xl font-bold text-white">Farg'ona Kulol</h3>
+                <p class="text-sm text-slate-400">Hunarmandchilik</p>
+                <p class="text-gold mt-4 text-sm font-black tracking-wide">47 ta mahsulot</p>
             </div>
         </div>
     </section>
 
-    <!-- Yangi do'konlarni yuklash skripti -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const storesGrid = document.getElementById('storesGrid');
             const savedStores = JSON.parse(localStorage.getItem('myStores')) || [];
 
             savedStores.forEach(store => {
-                // Yangi do'kon kartochkasini yaratish
                 const storeHTML = `
-                <div class="card-3d rounded-3xl p-6 cursor-pointer flex flex-col items-center text-center">
-                    <img src="${store.logo}" alt="${store.name}" class="h-24 w-auto object-contain mb-4 floaty" />
-                    <h3 class="mt-2 text-lg font-bold text-white">${store.name}</h3>
+                <div class="card-3d rounded-[2rem] p-6 cursor-pointer flex flex-col items-center text-center group">
+                    <img src="${store.logo}" alt="${store.name}" class="h-32 w-auto object-contain mb-6 floaty drop-shadow-[0_20px_20px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-110" />
+                    <h3 class="mt-2 text-xl font-bold text-white">${store.name}</h3>
                     <p class="text-sm text-slate-400">Mening do'konim</p>
-                    <p class="text-gold mt-3 text-sm font-bold">0 ta mahsulot</p>
+                    <p class="text-gold mt-4 text-sm font-black tracking-wide">0 ta mahsulot</p>
                 </div>
                 `;
                 storesGrid.insertAdjacentHTML('beforeend', storeHTML);
